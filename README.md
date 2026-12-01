@@ -9,7 +9,7 @@ Example:
 ```bash
 python -m http.server 8000
 ```
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000`.\n\n## Publish on GitHub Pages\nA deployment workflow is included at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. After that, pushes to `main` trigger deployment. The public game address will appear in the Pages settings and in the workflow deployment environment.
 
 ## Controls
 - **WASD** — move
