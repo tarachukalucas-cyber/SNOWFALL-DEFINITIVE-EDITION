@@ -11,8 +11,10 @@ const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-pe
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
 const world=new World(scene),player=new Player(camera,renderer.domElement),enemies=new Enemies(scene,world),audio=new AudioWorld();
 const clock=new THREE.Clock();let started=false,paused=true,elapsed=0,objectiveDone=false,lastAlert=0,toastTimer=0;
-const snow=new THREE.Group();scene.add(snow);
-for(let i=0;i<850;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.65,4,4),new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:.7}));dot.position.set((Math.random()-.5)*7000,Math.random()*250+20,(Math.random()-.5)*7000);dot.userData.speed=.8+Math.random()*1.8;snow.add(dot);}
+const snowCount=1000,snowPositions=new Float32Array(snowCount*3),snowSpeeds=new Float32Array(snowCount);
+for(let i=0;i<snowCount;i++){snowPositions[i*3]=(Math.random()-.5)*7000;snowPositions[i*3+1]=Math.random()*250+20;snowPositions[i*3+2]=(Math.random()-.5)*7000;snowSpeeds[i]=.8+Math.random()*1.8;}
+const snowGeometry=new THREE.BufferGeometry();snowGeometry.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
+const snowPoints=new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:0xf4fbff,size:1.3,transparent:true,opacity:.75,sizeAttenuation:true}));scene.add(snowPoints);
 const relay=world.relays[0];
 const relayMesh=new THREE.Group();relayMesh.position.set(relay.x,world.height(relay.x,relay.z),relay.z);scene.add(relayMesh);
 const box=new THREE.Mesh(new THREE.BoxGeometry(3,4,2),new THREE.MeshStandardMaterial({color:0x344c55,metalness:.5,roughness:.5}));box.position.y=2;relayMesh.add(box);
@@ -51,7 +53,7 @@ function update(dt){
   if(alert>.35&&elapsed-lastAlert>8){audio.alert();lastAlert=elapsed;$('alert').classList.remove('hidden');setTimeout(()=>$('alert').classList.add('hidden'),2200);}
   helicopterTime+=dt;const hx=Math.sin(helicopterTime*.055)*2600+1600,hz=Math.cos(helicopterTime*.055)*1900-700;
   helicopter.position.set(hx,world.height(hx,hz)+155+Math.sin(elapsed)*9,hz);helicopter.rotation.y=Math.atan2(-Math.cos(helicopterTime*.055),Math.sin(helicopterTime*.055));rotor.rotation.y+=dt*13;
-  snow.children.forEach(s=>{s.position.y-=s.userData.speed*dt*4;if(s.position.y<0)s.position.y=240+Math.random()*35;});
+  for(let i=0;i<snowCount;i++){const k=i*3;snowPositions[k+1]-=snowSpeeds[i]*dt*4;if(snowPositions[k+1]<0)snowPositions[k+1]=240+Math.random()*35;}snowGeometry.attributes.position.needsUpdate=true;
   ring.rotation.z+=dt*.5;glow.material.opacity=.7+Math.sin(elapsed*3)*.2;
   const d=Math.hypot(player.position.x-relay.x,player.position.z-relay.z);
   const canInteract=d<16&&!objectiveDone;$('prompt').classList.toggle('hidden',!canInteract);
