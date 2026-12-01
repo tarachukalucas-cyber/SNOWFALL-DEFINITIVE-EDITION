@@ -34,6 +34,7 @@ $('startBtn').onclick=start;$('pauseBtn').onclick=pause;$('resumeBtn').onclick=r
 document.addEventListener('keydown',e=>{if(e.code==='Escape'&&started){if(paused)resume();else pause();}});
 function updateHUD(dt,noise,exposure){
   $('healthBar').style.width=player.health+'%';$('staminaBar').style.width=player.stamina+'%';$('staminaText').textContent=Math.round(player.stamina)+'%';
+  $('warmthBar').style.width=player.warmth+'%';$('warmthText').textContent=player.warmth>65?'CONFORTÁVEL':player.warmth>30?'FRIO':'MUITO FRIO';$('warmthBar').style.background=player.warmth>30?'#9bd9e7':'#8caeff';
   $('healthText').textContent=player.health>65?'ESTÁVEL':player.health>30?'ATENÇÃO':'CRÍTICO';
   $('noiseText').textContent=noise>55?'ALTO':noise>20?'MODERADO':'SILÊNCIO';
   $('exposureText').textContent=exposure>.65?'ELEVADA':exposure>.3?'MÉDIA':'BAIXA';
