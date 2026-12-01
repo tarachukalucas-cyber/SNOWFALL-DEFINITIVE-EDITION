@@ -5,16 +5,16 @@ import {Enemies} from './enemies.js';
 import {AudioWorld} from './audio.js';
 
 const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb5c0);scene.fog=new THREE.FogExp2(0xc2d1d5,.00019);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb5c0);scene.fog=new THREE.FogExp2(0xc2d1d5,.000105);
 const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,18000);
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
 const world=new World(scene),player=new Player(camera,renderer.domElement),enemies=new Enemies(scene,world),audio=new AudioWorld();
 const clock=new THREE.Clock();let started=false,paused=true,elapsed=0,objectiveDone=false,lastAlert=0,toastTimer=0;
-const snowCount=1000,snowPositions=new Float32Array(snowCount*3),snowSpeeds=new Float32Array(snowCount);
+const snowCount=1800,snowPositions=new Float32Array(snowCount*3),snowSpeeds=new Float32Array(snowCount);
 for(let i=0;i<snowCount;i++){snowPositions[i*3]=(Math.random()-.5)*7000;snowPositions[i*3+1]=Math.random()*250+20;snowPositions[i*3+2]=(Math.random()-.5)*7000;snowSpeeds[i]=.8+Math.random()*1.8;}
 const snowGeometry=new THREE.BufferGeometry();snowGeometry.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
-const snowPoints=new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:0xf4fbff,size:1.3,transparent:true,opacity:.75,sizeAttenuation:true}));scene.add(snowPoints);
+const snowPoints=new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:0xf4fbff,size:1.65,transparent:true,opacity:.82,sizeAttenuation:true}));scene.add(snowPoints);
 const relay=world.relays[0];
 const relayMesh=new THREE.Group();relayMesh.position.set(relay.x,world.height(relay.x,relay.z),relay.z);scene.add(relayMesh);
 const box=new THREE.Mesh(new THREE.BoxGeometry(3,4,2),new THREE.MeshStandardMaterial({color:0x344c55,metalness:.5,roughness:.5}));box.position.y=2;relayMesh.add(box);
