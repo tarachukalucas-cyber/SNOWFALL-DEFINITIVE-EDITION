@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const rand=(a,b)=>a+Math.random()*(b-a);
 export class World{
-  constructor(scene){this.scene=scene;this.trees=[];this.waterAreas=[];this.outposts=[];this.relays=[];this.makeTerrain();this.makeMountains();this.makeForest();this.makeOutposts();this.makeWater();this.makeSky();}
+  constructor(scene){this.scene=scene;this.trees=[];this.waterAreas=[];this.outposts=[];this.relays=[];this.shelters=[];this.makeTerrain();this.makeMountains();this.makeForest();this.makeRocks();this.makeOutposts();this.makeShelters();this.makeWater();this.makeSky();}
   height(x,z){return 8+Math.sin(x*.0012)*22+Math.cos(z*.0015)*18+Math.sin((x+z)*.0007)*27+Math.sin(x*.004)*2;}
   makeTerrain(){
     const g=new THREE.PlaneGeometry(16500,16500,220,220);g.rotateX(-Math.PI/2);const p=g.attributes.position;
@@ -39,6 +39,35 @@ export class World{
     const road=new THREE.Mesh(new THREE.PlaneGeometry(90,16500),roadMat);road.rotation.x=-Math.PI/2;road.position.set(700,1,0);this.scene.add(road);
     const line=new THREE.Mesh(new THREE.PlaneGeometry(2,16500),new THREE.MeshBasicMaterial({color:0xd9e2e3}));line.rotation.x=-Math.PI/2;line.position.set(700,1.08,0);this.scene.add(line);
   }
+  makeRocks(){
+    const count=420,geo=new THREE.DodecahedronGeometry(1,0),mat=new THREE.MeshStandardMaterial({color:0x74858a,roughness:1,flatShading:true});
+    const rocks=new THREE.InstancedMesh(geo,mat,count),o=new THREE.Object3D();
+    for(let i=0;i<count;i++){const x=rand(-7900,7900),z=rand(-7900,7900),s=rand(2,15),y=this.height(x,z);o.position.set(x,y+s*.25,z);o.rotation.set(rand(-.3,.3),rand(0,6.28),rand(-.3,.3));o.scale.set(s*.9,s*.55,s);o.updateMatrix();rocks.setMatrixAt(i,o.matrix);}
+    rocks.instanceMatrix.needsUpdate=true;this.scene.add(rocks);
+    const bushGeo=new THREE.IcosahedronGeometry(1,1),bushMat=new THREE.MeshStandardMaterial({color:0x607c79,roughness:1,flatShading:true}),bushes=new THREE.InstancedMesh(bushGeo,bushMat,260);
+    for(let i=0;i<260;i++){const x=rand(-7600,7600),z=rand(-7600,7600),s=rand(1.2,3.4);o.position.set(x,this.height(x,z)+s*.35,z);o.rotation.set(rand(-.2,.2),rand(0,6.28),rand(-.2,.2));o.scale.set(s,s*.65,s);o.updateMatrix();bushes.setMatrixAt(i,o.matrix);}
+    bushes.instanceMatrix.needsUpdate=true;this.scene.add(bushes);
+  }
+  makeShelters(){
+    const places=[[420,-360],[1850,-2100],[-2850,1050],[5200,2300]];
+    for(const [x,z] of places){
+      const y=this.height(x,z),g=new THREE.Group();g.position.set(x,y,z);
+      const wood=new THREE.MeshStandardMaterial({color:0x4b5556,roughness:1}),dark=new THREE.MeshStandardMaterial({color:0x26383d,roughness:.9}),roofMat=new THREE.MeshStandardMaterial({color:0x35484e,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x9bd9e7,emissive:0x244c59,emissiveIntensity:.55});
+      const add=(geo,mat,px,py,pz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);g.add(m);return m;};
+      add(new THREE.BoxGeometry(22,1,18),dark,0,.5,0);
+      add(new THREE.BoxGeometry(22,8,1),wood,0,4,-8.5);
+      add(new THREE.BoxGeometry(7,8,1),wood,-7.5,4,8.5);add(new THREE.BoxGeometry(7,8,1),wood,7.5,4,8.5);
+      add(new THREE.BoxGeometry(1,8,18),wood,-10.5,4,0);add(new THREE.BoxGeometry(1,8,18),wood,10.5,4,0);
+      const roof=add(new THREE.ConeGeometry(16,8,4),roofMat,0,12,0);roof.rotation.y=Math.PI/4;
+      add(new THREE.BoxGeometry(2.5,7,2.5),dark,7,13,-5);
+      add(new THREE.BoxGeometry(4,3,.35),glass,-6,5,-9.08);add(new THREE.BoxGeometry(4,3,.35),glass,6,5,-9.08);
+      add(new THREE.BoxGeometry(5,1.4,3),dark,-5,1.7,-3);add(new THREE.BoxGeometry(3,1,2),wood,5,1.5,1);
+      add(new THREE.CylinderGeometry(1,1.2,2.4,8),dark,5,2,-4);
+      const fire=new THREE.PointLight(0xffad67,2.2,48);fire.position.set(5,3,-4);g.add(fire);
+      const lamp=new THREE.PointLight(0x9bdcf0,.65,34);lamp.position.set(0,7,0);g.add(lamp);
+      this.scene.add(g);this.shelters.push({x,z,r:32,group:g});
+    }
+  }
   makeOutposts(){
     const spots=[[-1100,-900],[2300,1600],[-3400,2800],[4100,-3100],[-5200,-3900],[5900,5100]];
     for(let i=0;i<spots.length;i++){
@@ -63,6 +92,7 @@ export class World{
     const sun=new THREE.DirectionalLight(0xfff5e6,2.35);sun.position.set(-600,1400,800);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-1000;sun.shadow.camera.right=1000;sun.shadow.camera.top=1000;sun.shadow.camera.bottom=-1000;this.scene.add(sun);this.sun=sun;
     const fill=new THREE.DirectionalLight(0xb7d8ee,.65);fill.position.set(900,500,-1200);this.scene.add(fill);
   }
+  isNearShelter(x,z){return this.shelters.some(s=>Math.hypot(x-s.x,z-s.z)<s.r);}
   isInWater(x,z){return this.waterAreas.some(w=>Math.hypot(x-w.x,z-w.z)<w.r);}
   isNearCover(x,z){return this.trees.some(t=>Math.hypot(x-t.x,z-t.z)<t.r+3);}
   update(t){if(this.sun)this.sun.position.x=-600+Math.sin(t*.02)*180;}
