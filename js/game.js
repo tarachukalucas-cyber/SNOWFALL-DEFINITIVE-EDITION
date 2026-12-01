@@ -54,7 +54,7 @@ function update(dt){
   if(alert>.35&&elapsed-lastAlert>8){audio.alert();lastAlert=elapsed;$('alert').classList.remove('hidden');setTimeout(()=>$('alert').classList.add('hidden'),2200);}
   helicopterTime+=dt;const hx=Math.sin(helicopterTime*.055)*2600+1600,hz=Math.cos(helicopterTime*.055)*1900-700;
   helicopter.position.set(hx,world.height(hx,hz)+155+Math.sin(elapsed)*9,hz);helicopter.rotation.y=Math.atan2(-Math.cos(helicopterTime*.055),Math.sin(helicopterTime*.055));rotor.rotation.y+=dt*13;
-  for(let i=0;i<snowCount;i++){const k=i*3;snowPositions[k+1]-=snowSpeeds[i]*dt*4;if(snowPositions[k+1]<0)snowPositions[k+1]=240+Math.random()*35;}snowGeometry.attributes.position.needsUpdate=true;
+  for(let i=0;i<snowCount;i++){const k=i*3;snowPositions[k+1]-=snowSpeeds[i]*dt*4;snowPositions[k]+=Math.sin(elapsed*.35+i*.17)*dt*1.6+dt*.8;snowPositions[k+2]+=Math.cos(elapsed*.22+i*.11)*dt*.65;if(snowPositions[k+1]<0){snowPositions[k+1]=240+Math.random()*35;snowPositions[k]=(Math.random()-.5)*7000;snowPositions[k+2]=(Math.random()-.5)*7000;}}snowGeometry.attributes.position.needsUpdate=true;
   ring.rotation.z+=dt*.5;glow.material.opacity=.7+Math.sin(elapsed*3)*.2;
   const d=Math.hypot(player.position.x-relay.x,player.position.z-relay.z);
   const canInteract=d<16&&!objectiveDone;$('prompt').classList.toggle('hidden',!canInteract);
