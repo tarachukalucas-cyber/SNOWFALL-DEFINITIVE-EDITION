@@ -9,7 +9,7 @@ Example:
 ```bash
 python -m http.server 8000
 ```
-Then open `http://localhost:8000`.\n\n## Publish on GitHub Pages\nA deployment workflow is included at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. After that, pushes to `main` trigger deployment. The public game address will appear in the Pages settings and in the workflow deployment environment.
+Then open `http://localhost:8000`.\n\n## Publish on GitHub Pages\nA deployment workflow is included at `.github/workflows/pages.yml`. **One-time setup is required:** open the repository's **Settings → Pages** page, find **Build and deployment**, set **Source** to **GitHub Actions**, and save. The workflow token cannot create the Pages site automatically unless repository administration permission is granted, so this setting must be enabled once by the repository owner. After saving, open **Actions**, select **Deploy Snowfall to GitHub Pages**, and run **Run workflow** (or push a new commit). The public game address will appear in Settings → Pages after a successful deployment.
 
 ## Controls
 - **WASD** — move
