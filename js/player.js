@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 export class Player {
   constructor(camera,dom){
-    this.camera=camera;this.dom=dom;this.position=new THREE.Vector3(0,0,0);this.velocity=new THREE.Vector3();this.keys={};this.yaw=0;this.pitch=0;this.stamina=100;this.health=100;this.mode='walk';this.noise=0;this.lastStep=0;this.footprints=[];this.locked=false;
+    this.camera=camera;this.dom=dom;this.position=new THREE.Vector3(0,0,0);this.velocity=new THREE.Vector3();this.keys={};this.yaw=0;this.pitch=0;this.stamina=100;this.health=100;this.warmth=100;this.mode='walk';this.noise=0;this.lastStep=0;this.footprints=[];this.locked=false;
     this.camera.position.set(0,13,0);
     window.addEventListener('keydown',e=>{this.keys[e.code]=true;if(e.code==='KeyC')this.mode=this.mode==='prone'?'walk':'prone';if(e.code==='ControlLeft')this.mode=this.mode==='crouch'?'walk':'crouch';});
     window.addEventListener('keyup',e=>{this.keys[e.code]=false;});
@@ -17,13 +17,15 @@ export class Player {
     this.position.y=world.height(this.position.x,this.position.z);
     if(sprint)this.stamina=Math.max(0,this.stamina-22*dt);else this.stamina=Math.min(100,this.stamina+13*dt);
     const water=world.isInWater(this.position.x,this.position.z);
+    const sheltered=world.isNearShelter(this.position.x,this.position.z);
+    this.warmth=sheltered?Math.min(100,this.warmth+13*dt):Math.max(0,this.warmth-(water?1.25:.42)*dt);
     const moving=move.lengthSq()>0.01;
     this.noise=moving?(this.mode==='prone'?4:this.mode==='crouch'?12:sprint?68:water?58:30):0;
     const stepInterval=sprint ? 0.28 : (this.mode==='prone' ? 0.95 : 0.55);
     if(moving&&time-this.lastStep>stepInterval){this.lastStep=time;if(this.mode!=='prone')audio.step(water,sprint);this.footprints.push({x:this.position.x,z:this.position.z,life:1});if(this.footprints.length>50)this.footprints.shift();}
     this.camera.position.set(this.position.x,this.position.y+(this.mode==='prone'?1.05:this.mode==='crouch'?2.2:5),this.position.z);
     this.camera.rotation.order='YXZ';this.camera.rotation.y=this.yaw;this.camera.rotation.x=this.pitch;
-    return {moving,sprint,water};
+    return {moving,sprint,water,sheltered};
   }
   get camouflaged(){return this.mode==='prone'&&this.noise<5;}
 }
