@@ -22,11 +22,13 @@ Then open `http://localhost:8000`.\n\n## Publish on GitHub Pages\nA deployment w
 
 ## Current playable systems
 - Procedural 16,500 × 16,500 snowy terrain with rolling elevation.
-- Procedural pine forest, roads, outposts, a lake and a river.
+- Procedural pine forest, mountain silhouettes, roads, outposts, rocky fields, shrubs, a lake and a river.
+- Four wooden shelters with warm lights and interiors to explore.
 - First-person movement, stamina, crouch and prone modes.
+- Cold survival meter: warmth decreases outdoors and recovers inside shelters; extreme cold slows stamina recovery.
 - Footstep/noise levels and distinct water movement sounds.
 - Patrol NPCs with basic line-of-sight, hearing, investigation, search and return-to-patrol states.
-- Snowfall particles, fog, directional lighting and a patrolling searchlight helicopter.
+- Wind-driven snowfall particles, fog, cold directional lighting and a patrolling searchlight helicopter.
 - A complete objective loop: reach the relay and deactivate it.
 
 ## Scope and limitations
