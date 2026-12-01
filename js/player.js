@@ -15,7 +15,7 @@ export class Player {
     const speed=this.mode==='prone'?2.1:this.mode==='crouch'?3.2:sprint?10:5.4;
     this.position.addScaledVector(move,speed*dt);this.position.x=THREE.MathUtils.clamp(this.position.x,-8100,8100);this.position.z=THREE.MathUtils.clamp(this.position.z,-8100,8100);
     this.position.y=world.height(this.position.x,this.position.z);
-    if(sprint)this.stamina=Math.max(0,this.stamina-22*dt);else this.stamina=Math.min(100,this.stamina+13*dt);
+    if(sprint)this.stamina=Math.max(0,this.stamina-22*dt);else this.stamina=Math.min(100,this.stamina+(this.warmth<25?5:13)*dt);
     const water=world.isInWater(this.position.x,this.position.z);
     const sheltered=world.isNearShelter(this.position.x,this.position.z);
     this.warmth=sheltered?Math.min(100,this.warmth+13*dt):Math.max(0,this.warmth-(water?1.25:.42)*dt);
