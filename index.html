@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#09131b">
+  <title>SNOWFALL — Definitive Edition</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">❄</span><div><b>SNOWFALL</b><small>DEFINITIVE EDITION</small></div></div>
+    <div class="mission"><span class="live-dot"></span> OPERAÇÃO: SILÊNCIO BRANCO <small> • SETOR 04</small></div>
+    <button id="pauseBtn" class="icon-btn" aria-label="Pausar">Ⅱ</button>
+  </header>
+  <section id="objective" class="panel">
+    <div class="eyebrow">OBJETIVO PRINCIPAL</div>
+    <b>Desative o repetidor de comunicações</b>
+    <p>Encontre a instalação no vale e interaja com o painel. Evite as patrulhas.</p>
+    <div class="objective-progress"><i id="objectiveBar"></i></div>
+    <small id="objectiveStatus">REPETIDOR: ATIVO</small>
+  </section>
+  <section id="status" class="panel">
+    <div class="status-row"><span>CONDIÇÃO</span><b id="healthText">ESTÁVEL</b></div>
+    <div class="meter"><i id="healthBar"></i></div>
+    <div class="status-row"><span>RESISTÊNCIA</span><b id="staminaText">100%</b></div>
+    <div class="meter stamina"><i id="staminaBar"></i></div>
+    <div class="status-row"><span>EXPOSIÇÃO</span><b id="exposureText">BAIXA</b></div>
+    <div class="status-row"><span>RUÍDO</span><b id="noiseText">SILÊNCIO</b></div>
+  </section>
+  <div id="compass"><span>N</span><i></i><span id="heading">000°</span></div>
+  <div id="stealth" class="stealth-indicator">❄ <span>CAMUFLAGEM NA NEVE</span></div>
+  <div id="alert" class="alert hidden"><b>ÁREA SOB INVESTIGAÇÃO</b><small>Uma patrulha percebeu algo.</small></div>
+  <div id="prompt" class="prompt hidden">[E] INTERAGIR</div>
+  <div id="toast" class="toast"></div>
+  <div id="crosshair"><i></i><i></i></div>
+  <div id="controlsHint">WASD mover · SHIFT correr · CTRL agachar · C deitar · E interagir · ESC pausar</div>
+  <div id="startScreen" class="screen">
+    <div class="screen-card">
+      <div class="logo-snow">❄</div>
+      <div class="eyebrow">UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</div>
+      <h1>SNOWFALL<span>DEFINITIVE EDITION</span></h1>
+      <p>O vale está em silêncio. As patrulhas não.</p>
+      <div class="briefing"><b>MISSÃO</b><span>Localize o repetidor no posto avançado e desligue-o. Observe o ambiente, controle seus movimentos e use a neve para se esconder.</span></div>
+      <button id="startBtn" class="primary-btn">INICIAR OPERAÇÃO <span>→</span></button>
+      <small>PC · TECLADO E MOUSE · FASE DE ACESSO ANTECIPADO</small>
+    </div>
+  </div>
+  <div id="pauseScreen" class="screen hidden">
+    <div class="screen-card compact">
+      <div class="eyebrow">OPERAÇÃO SUSPENSA</div><h2>PAUSADO</h2>
+      <button id="resumeBtn" class="primary-btn">CONTINUAR</button>
+      <button id="restartBtn" class="secondary-btn">REINICIAR OPERAÇÃO</button>
+      <small>ESC para voltar ao jogo</small>
+    </div>
+  </div>
+  <div id="endScreen" class="screen hidden">
+    <div class="screen-card compact"><div class="logo-snow">✦</div><div class="eyebrow">OBJETIVO CONCLUÍDO</div><h2>COMUNICAÇÕES<br>INTERROMPIDAS</h2><p>Você completou a operação sem ser capturado.</p><button id="againBtn" class="primary-btn">JOGAR NOVAMENTE</button></div>
+  </div>
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
